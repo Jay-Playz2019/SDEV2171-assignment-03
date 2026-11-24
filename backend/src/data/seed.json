@@ -1,0 +1,472 @@
+{
+  "users": [
+    {
+      "id": "user_seed_001",
+      "name": "Student One",
+      "email": "student1@example.com",
+      "passwordHash": "$2b$10$GVInFO08JqfkxiqvlsCpfe/KVApLud1JvtpUoLi18B1ix9Ng/Xmke",
+      "createdAt": "2026-03-01T12:00:00.000Z"
+    },
+    {
+      "id": "user_seed_002",
+      "name": "Student Two",
+      "email": "student2@example.com",
+      "passwordHash": "$2b$10$GVInFO08JqfkxiqvlsCpfe/KVApLud1JvtpUoLi18B1ix9Ng/Xmke",
+      "createdAt": "2026-03-01T12:05:00.000Z"
+    }
+  ],
+  "entries": [
+    {
+      "id": 101,
+      "userId": "user_seed_001",
+      "date": "2026-02-08",
+      "title": "Morning grocery pickup",
+      "category": "Personal Shopper",
+      "value": 19.25,
+      "rating": 4,
+      "notes": "Short wait at store",
+      "details": {
+        "platform": "CartRunner",
+        "location": "West Market",
+        "durationMinutes": 35
+      }
+    },
+    {
+      "id": 102,
+      "userId": "user_seed_001",
+      "date": "2026-02-09",
+      "title": "Evening meal delivery block",
+      "category": "Food Delivery",
+      "value": 42.5,
+      "rating": 5,
+      "notes": "High demand during dinner rush",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Central District",
+        "durationMinutes": 90
+      }
+    },
+    {
+      "id": 103,
+      "userId": "user_seed_001",
+      "date": "2026-02-10",
+      "title": "Product photo retouch set",
+      "category": "Freelance Design",
+      "value": 60,
+      "rating": 4,
+      "notes": "Client provided clean source files",
+      "details": {
+        "platform": "FreelanceHub",
+        "clientType": "Online Store",
+        "durationMinutes": 80
+      }
+    },
+    {
+      "id": 104,
+      "userId": "user_seed_001",
+      "date": "2026-02-11",
+      "title": "Late-night pharmacy delivery",
+      "category": "Food Delivery",
+      "value": 16.75,
+      "rating": 3,
+      "notes": "Apartment access slowed down drop-off",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Southside",
+        "durationMinutes": 28
+      }
+    },
+    {
+      "id": 105,
+      "userId": "user_seed_001",
+      "date": "2026-02-12",
+      "title": "Airport run",
+      "category": "Rideshare",
+      "value": 38.0,
+      "rating": 5,
+      "notes": "Passenger tipped for help with bags",
+      "details": {
+        "platform": "RideNow",
+        "location": "International Airport",
+        "durationMinutes": 45
+      }
+    },
+    {
+      "id": 106,
+      "userId": "user_seed_001",
+      "date": "2026-02-12",
+      "title": "Grade 10 math tutoring",
+      "category": "Tutoring",
+      "value": 45.0,
+      "rating": 5,
+      "details": {
+        "platform": "TutorLink",
+        "clientType": "High school student",
+        "durationMinutes": 60
+      }
+    },
+    {
+      "id": 107,
+      "userId": "user_seed_001",
+      "date": "2026-02-13",
+      "title": "Lunch rush delivery block",
+      "category": "Food Delivery",
+      "value": 31.25,
+      "rating": 4,
+      "notes": "Steady orders, little waiting",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Downtown",
+        "durationMinutes": 70
+      }
+    },
+    {
+      "id": 108,
+      "userId": "user_seed_001",
+      "date": "2026-02-14",
+      "title": "Dog walk, two labs",
+      "category": "Pet Care",
+      "value": 22.0,
+      "rating": 4,
+      "notes": "Both dogs pulled the whole time",
+      "details": {
+        "platform": "PawPals",
+        "location": "Riverside",
+        "durationMinutes": 40
+      }
+    },
+    {
+      "id": 109,
+      "userId": "user_seed_001",
+      "date": "2026-02-14",
+      "title": "Valentine dinner deliveries",
+      "category": "Food Delivery",
+      "value": 54.0,
+      "rating": 5,
+      "notes": "Busiest night of the month",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Central District",
+        "durationMinutes": 120
+      }
+    },
+    {
+      "id": 110,
+      "userId": "user_seed_001",
+      "date": "2026-02-15",
+      "title": "Weekly grocery order",
+      "category": "Personal Shopper",
+      "value": 24.5,
+      "rating": 3,
+      "notes": "Two items out of stock, needed substitutions",
+      "details": {
+        "platform": "CartRunner",
+        "location": "North Mall",
+        "durationMinutes": 50
+      }
+    },
+    {
+      "id": 111,
+      "userId": "user_seed_001",
+      "date": "2026-02-16",
+      "title": "Logo concept sketches",
+      "category": "Freelance Design",
+      "value": 85.0,
+      "rating": 4,
+      "notes": "Client asked for a second round",
+      "details": {
+        "platform": "FreelanceHub",
+        "clientType": "Coffee shop",
+        "durationMinutes": 150
+      }
+    },
+    {
+      "id": 112,
+      "userId": "user_seed_001",
+      "date": "2026-02-16",
+      "title": "Evening rides downtown",
+      "category": "Rideshare",
+      "value": 47.75,
+      "rating": 3,
+      "notes": "Heavy traffic after the game",
+      "details": {
+        "platform": "RideNow",
+        "location": "Downtown",
+        "durationMinutes": 95
+      }
+    },
+    {
+      "id": 113,
+      "userId": "user_seed_001",
+      "date": "2026-02-17",
+      "title": "Breakfast delivery",
+      "category": "Food Delivery",
+      "value": 14.5,
+      "rating": 2,
+      "notes": "Order was late from the restaurant",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Southside",
+        "durationMinutes": 30
+      }
+    },
+    {
+      "id": 114,
+      "userId": "user_seed_001",
+      "date": "2026-02-18",
+      "title": "Chemistry exam prep",
+      "category": "Tutoring",
+      "value": 60.0,
+      "rating": 5,
+      "notes": "Student booked another session",
+      "details": {
+        "platform": "TutorLink",
+        "clientType": "College student",
+        "durationMinutes": 90
+      }
+    },
+    {
+      "id": 115,
+      "userId": "user_seed_001",
+      "date": "2026-02-19",
+      "title": "Cat sitting, weekend check-ins",
+      "category": "Pet Care",
+      "value": 35.0,
+      "rating": 5
+    },
+    {
+      "id": 116,
+      "userId": "user_seed_001",
+      "date": "2026-02-20",
+      "title": "Late-night food delivery",
+      "category": "Food Delivery",
+      "value": 27.0,
+      "rating": 4,
+      "notes": "Quiet roads, quick drop-offs",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "West Market",
+        "durationMinutes": 50
+      }
+    }
+  ],
+  "sample-entries": [
+    {
+      "id": 101,
+      "date": "2026-02-08",
+      "title": "Morning grocery pickup",
+      "category": "Personal Shopper",
+      "value": 19.25,
+      "rating": 4,
+      "notes": "Short wait at store",
+      "details": {
+        "platform": "CartRunner",
+        "location": "West Market",
+        "durationMinutes": 35
+      }
+    },
+    {
+      "id": 102,
+      "date": "2026-02-09",
+      "title": "Evening meal delivery block",
+      "category": "Food Delivery",
+      "value": 42.5,
+      "rating": 5,
+      "notes": "High demand during dinner rush",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Central District",
+        "durationMinutes": 90
+      }
+    },
+    {
+      "id": 103,
+      "date": "2026-02-10",
+      "title": "Product photo retouch set",
+      "category": "Freelance Design",
+      "value": 60,
+      "rating": 4,
+      "notes": "Client provided clean source files",
+      "details": {
+        "platform": "FreelanceHub",
+        "clientType": "Online Store",
+        "durationMinutes": 80
+      }
+    },
+    {
+      "id": 104,
+      "date": "2026-02-11",
+      "title": "Late-night pharmacy delivery",
+      "category": "Food Delivery",
+      "value": 16.75,
+      "rating": 3,
+      "notes": "Apartment access slowed down drop-off",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Southside",
+        "durationMinutes": 28
+      }
+    },
+    {
+      "id": 105,
+      "date": "2026-02-12",
+      "title": "Airport run",
+      "category": "Rideshare",
+      "value": 38.0,
+      "rating": 5,
+      "notes": "Passenger tipped for help with bags",
+      "details": {
+        "platform": "RideNow",
+        "location": "International Airport",
+        "durationMinutes": 45
+      }
+    },
+    {
+      "id": 106,
+      "date": "2026-02-12",
+      "title": "Grade 10 math tutoring",
+      "category": "Tutoring",
+      "value": 45.0,
+      "rating": 5,
+      "details": {
+        "platform": "TutorLink",
+        "clientType": "High school student",
+        "durationMinutes": 60
+      }
+    },
+    {
+      "id": 107,
+      "date": "2026-02-13",
+      "title": "Lunch rush delivery block",
+      "category": "Food Delivery",
+      "value": 31.25,
+      "rating": 4,
+      "notes": "Steady orders, little waiting",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Downtown",
+        "durationMinutes": 70
+      }
+    },
+    {
+      "id": 108,
+      "date": "2026-02-14",
+      "title": "Dog walk, two labs",
+      "category": "Pet Care",
+      "value": 22.0,
+      "rating": 4,
+      "notes": "Both dogs pulled the whole time",
+      "details": {
+        "platform": "PawPals",
+        "location": "Riverside",
+        "durationMinutes": 40
+      }
+    },
+    {
+      "id": 109,
+      "date": "2026-02-14",
+      "title": "Valentine dinner deliveries",
+      "category": "Food Delivery",
+      "value": 54.0,
+      "rating": 5,
+      "notes": "Busiest night of the month",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Central District",
+        "durationMinutes": 120
+      }
+    },
+    {
+      "id": 110,
+      "date": "2026-02-15",
+      "title": "Weekly grocery order",
+      "category": "Personal Shopper",
+      "value": 24.5,
+      "rating": 3,
+      "notes": "Two items out of stock, needed substitutions",
+      "details": {
+        "platform": "CartRunner",
+        "location": "North Mall",
+        "durationMinutes": 50
+      }
+    },
+    {
+      "id": 111,
+      "date": "2026-02-16",
+      "title": "Logo concept sketches",
+      "category": "Freelance Design",
+      "value": 85.0,
+      "rating": 4,
+      "notes": "Client asked for a second round",
+      "details": {
+        "platform": "FreelanceHub",
+        "clientType": "Coffee shop",
+        "durationMinutes": 150
+      }
+    },
+    {
+      "id": 112,
+      "date": "2026-02-16",
+      "title": "Evening rides downtown",
+      "category": "Rideshare",
+      "value": 47.75,
+      "rating": 3,
+      "notes": "Heavy traffic after the game",
+      "details": {
+        "platform": "RideNow",
+        "location": "Downtown",
+        "durationMinutes": 95
+      }
+    },
+    {
+      "id": 113,
+      "date": "2026-02-17",
+      "title": "Breakfast delivery",
+      "category": "Food Delivery",
+      "value": 14.5,
+      "rating": 2,
+      "notes": "Order was late from the restaurant",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "Southside",
+        "durationMinutes": 30
+      }
+    },
+    {
+      "id": 114,
+      "date": "2026-02-18",
+      "title": "Chemistry exam prep",
+      "category": "Tutoring",
+      "value": 60.0,
+      "rating": 5,
+      "notes": "Student booked another session",
+      "details": {
+        "platform": "TutorLink",
+        "clientType": "College student",
+        "durationMinutes": 90
+      }
+    },
+    {
+      "id": 115,
+      "date": "2026-02-19",
+      "title": "Cat sitting, weekend check-ins",
+      "category": "Pet Care",
+      "value": 35.0,
+      "rating": 5
+    },
+    {
+      "id": 116,
+      "date": "2026-02-20",
+      "title": "Late-night food delivery",
+      "category": "Food Delivery",
+      "value": 27.0,
+      "rating": 4,
+      "notes": "Quiet roads, quick drop-offs",
+      "details": {
+        "platform": "SwiftDrop",
+        "location": "West Market",
+        "durationMinutes": 50
+      }
+    }
+  ]
+}
