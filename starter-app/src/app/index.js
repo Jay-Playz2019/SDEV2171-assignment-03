@@ -3,6 +3,8 @@ import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { colors, screenStyles } from '../lib/theme';
+import { useGigs } from '../context/GigsContext';
+import { countGigs } from '../lib/metrics';
 
 // The signed-in user and the Sign out button are done for you.
 //
@@ -19,6 +21,12 @@ export default function DashboardScreen() {
   const router = useRouter();
   const { user, signOut } = useAuth();
 
+  const { gigs } = useGigs()
+
+  // const gigsCount = countGigs(gigs) | 0;
+  const gigsCount = 0;
+  const gigsEarnings = 0;
+
   return (
     <ScrollView style={screenStyles.screen} contentContainerStyle={screenStyles.content}>
       <StatusBar style="dark" />
@@ -28,6 +36,17 @@ export default function DashboardScreen() {
       </Text>
 
       {/* Stage 2, step 2: the gig summary goes here. */}
+
+      <ScrollView style={styles.summaryRow}>
+        <ScrollView style={styles.card}>
+          <Text>Gigs</Text>
+          <Text>{gigsCount}</Text>
+        </ScrollView>
+        <ScrollView style={styles.card}>
+          <Text>Total Earnings</Text>
+          <Text>{gigsEarnings}</Text>
+        </ScrollView>
+      </ScrollView>
 
       {SCREENS.map((screen) => (
         <Pressable key={screen.route} style={styles.card} onPress={() => router.push(screen.route)}>
