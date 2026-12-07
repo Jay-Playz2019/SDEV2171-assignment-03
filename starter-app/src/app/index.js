@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { colors, screenStyles } from '../lib/theme';
 import { useGigs } from '../context/GigsContext';
 import { countGigs, totalEarnings } from '../lib/metrics';
+import StatCard from '../components/StatCard';
 
 // The signed-in user and the Sign out button are done for you.
 //
@@ -37,14 +38,8 @@ export default function DashboardScreen() {
       {/* Stage 2, step 2: the gig summary goes here. */}
 
       <ScrollView style={styles.summaryRow}>
-          <ScrollView style={styles.card}>
-            <Text>Gigs</Text>
-            <Text style={screenStyles.title}>{ isLoading ? '...' : gigsCount}</Text>
-          </ScrollView>
-          <ScrollView style={styles.card}>
-            <Text>Total Earnings</Text>
-            <Text style={screenStyles.title}>{ isLoading ? '...': gigsEarnings}</Text>
-          </ScrollView>
+          <StatCard label = "Gigs" value={ isLoading ? '...' : gigsCount} />
+          <StatCard label = "Total Earnings" value={ isLoading ? '...': gigsEarnings} />
       </ScrollView>
 
       {SCREENS.map((screen) => (
