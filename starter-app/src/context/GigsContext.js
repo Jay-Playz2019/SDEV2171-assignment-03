@@ -31,7 +31,6 @@ export function GigsProvider({ children }) {
     try {
       const records = await fetchEntries(token)
       setRecords(records)
-      console.log(records)
     } catch (error) {
       setErrorMessage(error.message)
     } finally {
@@ -42,6 +41,7 @@ export function GigsProvider({ children }) {
   // Stage 3, step 3: load the records when the provider has a token, and again whenever the
   // token changes (another user signs in). Don't send a request when the token is null.
   useEffect(() => {
+    setRecords([]);
     if (token) {
       loadRecords();
     }

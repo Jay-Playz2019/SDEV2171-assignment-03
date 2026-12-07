@@ -21,7 +21,7 @@ export default function DashboardScreen() {
   const router = useRouter();
   const { user, signOut } = useAuth();
 
-  const { records = [] } = useGigs();
+  const { records, isLoading } = useGigs();
 
   const gigsCount = countGigs(records);
   const gigsEarnings = totalEarnings(records)
@@ -37,20 +37,14 @@ export default function DashboardScreen() {
       {/* Stage 2, step 2: the gig summary goes here. */}
 
       <ScrollView style={styles.summaryRow}>
-        {records ? (
-          <>
-            <ScrollView style={styles.card}>
-              <Text>Gigs</Text>
-              <Text style={screenStyles.title}>{gigsCount}</Text>
-            </ScrollView>
-            <ScrollView style={styles.card}>
-              <Text>Total Earnings</Text>
-              <Text style={screenStyles.title}>{gigsEarnings}</Text>
-            </ScrollView>
-          </>
-        ) : (
-          <Text>Loading...</Text>
-        )}
+          <ScrollView style={styles.card}>
+            <Text>Gigs</Text>
+            <Text style={screenStyles.title}>{ isLoading ? '...' : gigsCount}</Text>
+          </ScrollView>
+          <ScrollView style={styles.card}>
+            <Text>Total Earnings</Text>
+            <Text style={screenStyles.title}>{ isLoading ? '...': gigsEarnings}</Text>
+          </ScrollView>
       </ScrollView>
 
       {SCREENS.map((screen) => (
