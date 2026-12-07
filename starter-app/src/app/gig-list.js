@@ -4,6 +4,7 @@ import { fetchSampleEntries } from '../api/gigs';
 import GigCard from '../components/GigCard';
 import { EmptyCard, ErrorCard, LoadingCard } from '../components/RequestStateCards';
 import { screenStyles } from '../lib/theme';
+import { useGigs } from '../context/GigsContext';
 
 // Lists the gig records.
 //
@@ -12,26 +13,7 @@ import { screenStyles } from '../lib/theme';
 // the rendering below.
 
 export default function GigListScreen() {
-  const [records, setRecords] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState('');
-
-  async function loadRecords() {
-    setIsLoading(true);
-    setErrorMessage('');
-
-    try {
-      setRecords(await fetchSampleEntries());
-    } catch (error) {
-      setErrorMessage(error.message);
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    loadRecords();
-  }, []);
+  const { records, isLoading, errorMessage, loadRecords } = useGigs()
 
   return (
     <View style={[screenStyles.screen, styles.container]}>
