@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { fetchSampleEntries } from '../api/gigs';
 import StatCard from '../components/StatCard';
 import { ErrorCard, LoadingCard } from '../components/RequestStateCards';
 import {
@@ -12,6 +11,7 @@ import {
   totalEarnings,
 } from '../lib/metrics';
 import { screenStyles } from '../lib/theme';
+import { useGigs } from '../context/GigsContext';
 
 // Shows metrics calculated from the gig records.
 //
@@ -24,27 +24,8 @@ function formatMoney(amount) {
 }
 
 export default function GigMetricsScreen() {
-  const [records, setRecords] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState('');
-
-  async function loadRecords() {
-    setIsLoading(true);
-    setErrorMessage('');
-
-    try {
-      setRecords(await fetchSampleEntries());
-    } catch (error) {
-      setErrorMessage(error.message);
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    loadRecords();
-  }, []);
-
+  const { records, isLoading, errorMessage, loadRecords } = useGigs()
+  
   const topGig = highestValueGig(records);
   const topCategory = mostCommonCategory(records);
 
