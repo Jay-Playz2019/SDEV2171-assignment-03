@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { colors, screenStyles } from '../lib/theme';
 import { useGigs } from '../context/GigsContext';
-import { countGigs } from '../lib/metrics';
+import { countGigs, totalEarnings } from '../lib/metrics';
 
 // The signed-in user and the Sign out button are done for you.
 //
@@ -21,11 +21,10 @@ export default function DashboardScreen() {
   const router = useRouter();
   const { user, signOut } = useAuth();
 
-  const { gigs } = useGigs()
+  const { records = [] } = useGigs();
 
-  // const gigsCount = countGigs(gigs) | 0;
-  const gigsCount = 0;
-  const gigsEarnings = 0;
+  const gigsCount = countGigs(records);
+  const gigsEarnings = totalEarnings(records)
 
   return (
     <ScrollView style={screenStyles.screen} contentContainerStyle={screenStyles.content}>
@@ -38,14 +37,20 @@ export default function DashboardScreen() {
       {/* Stage 2, step 2: the gig summary goes here. */}
 
       <ScrollView style={styles.summaryRow}>
-        <ScrollView style={styles.card}>
-          <Text>Gigs</Text>
-          <Text>{gigsCount}</Text>
-        </ScrollView>
-        <ScrollView style={styles.card}>
-          <Text>Total Earnings</Text>
-          <Text>{gigsEarnings}</Text>
-        </ScrollView>
+        {records ? (
+          <>
+            <ScrollView style={styles.card}>
+              <Text>Gigs</Text>
+              <Text style={screenStyles.title}>{gigsCount}</Text>
+            </ScrollView>
+            <ScrollView style={styles.card}>
+              <Text>Total Earnings</Text>
+              <Text style={screenStyles.title}>{gigsEarnings}</Text>
+            </ScrollView>
+          </>
+        ) : (
+          <Text>Loading...</Text>
+        )}
       </ScrollView>
 
       {SCREENS.map((screen) => (
