@@ -15,16 +15,37 @@ import { useAuth } from './AuthContext';
 const GigsContext = createContext(null);
 
 export function GigsProvider({ children }) {
-  const records = useState([]);
-  const isLoading = useState(false);
-  const errorMessage = useState('');
+  const [records, setRecords] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const { token } = useAuth()
 
   // Stage 3, step 2: write loadRecords. It works like Assignment 2's loadRecords, but it calls
   // fetchEntries(token), with the token from useAuth().
-  function loadRecords() {}
+  async function loadRecords() {
+    // Initialize
+    setIsLoading(true)
+    setErrorMessage('')
+
+    try {
+      const records = await fetchEntries(token)
+      setRecords(records)
+      console.log(records)
+    } catch (error) {
+      setErrorMessage(error.message)
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   // Stage 3, step 3: load the records when the provider has a token, and again whenever the
   // token changes (another user signs in). Don't send a request when the token is null.
+  useEffect(() => {
+    if (token) {
+      loadRecords();
+    }
+  }, [token]);
 
   // Stage 5, step 2: write addGig. It sends the gig with createEntry(token, gig), then adds the
   // record the server returns to `records`, without fetching the whole list again.
