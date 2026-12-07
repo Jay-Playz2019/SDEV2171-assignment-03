@@ -15,10 +15,9 @@ import { useAuth } from './AuthContext';
 const GigsContext = createContext(null);
 
 export function GigsProvider({ children }) {
-  // Stage 3, step 1: replace these hard-coded values with state.
-  const records = [];
-  const isLoading = false;
-  const errorMessage = '';
+  const records = useState([]);
+  const isLoading = useState(false);
+  const errorMessage = useState('');
 
   // Stage 3, step 2: write loadRecords. It works like Assignment 2's loadRecords, but it calls
   // fetchEntries(token), with the token from useAuth().
