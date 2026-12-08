@@ -49,7 +49,16 @@ export function GigsProvider({ children }) {
 
   // Stage 5, step 2: write addGig. It sends the gig with createEntry(token, gig), then adds the
   // record the server returns to `records`, without fetching the whole list again.
-  async function addGig(gig) {}
+  async function addGig(gig) {
+    try {
+      const newEntry = await createEntry(token, gig)
+      setRecords((current) => [...current, newEntry])
+      return newEntry
+    } catch (error) {
+      setErrorMessage(error.message)
+      throw error
+    }
+  }
 
   const value = { records, isLoading, errorMessage, loadRecords, addGig };
 

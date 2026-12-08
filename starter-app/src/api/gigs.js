@@ -23,7 +23,17 @@ export async function fetchEntries(token) {
 //   - use apiRequest, like fetchEntries does, with method 'POST' and the gig as the body
 //   - add `query` to the path, like fetchEntries does, so TEST_PARAMS works here too
 export async function createEntry(token, gig) {
-  throw new Error('createEntry is not written yet');
+  try {
+    const response = await apiRequest(`/entries${query}`, {
+      method: 'POST',
+      body: gig,
+      token: token
+    });
+    return response.record;
+  } catch (error) {
+    console.error('Error creating entry:', error);
+    throw error;
+  }
 }
 
 // Assignment 2's request, for the public sample records. Gig List and Gig Metrics still use it
