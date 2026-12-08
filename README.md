@@ -379,3 +379,11 @@ Answer each question in 2 to 4 sentences, referring to your own code. Honest ans
 4. Describe one problem you ran into (a bug, a request that failed, a screen that didn't update). What did you see, what caused it, and how did you fix it? Include the hash of the commit with the fix.
 
 ***ENTER YOUR RESPONSE TO THE REFLECTION PROMPT HERE***
+
+1. When a user signs in, it sends a GET request to the backend to fetch the user's gigs. The `GigsProvider` manages the shared state of gigs, and it uses `loadRecords` to fetch the gigs. The `isLoading` state is set to true while the request is in progrses, and after it's successful, `records` state is updated with the fetched gigs. The token comes from `AuthContext`, accessed via `useAuth()`, and is passed to `fetchEntries()` in the auth request.
+
+2. When a new gig is saved, `addGig()` sends a POST request to the backend to create the gig. Once the backend has created the gig, it is automatically appended to the current list of records. This is done in `GigsContext.js`, line 55.  
+
+3. It would cause inconsistency and potentially outdated and mismatched data, as they don't point to the same singular source of truth. The shared state avoids this by giving both a list to look at. 
+
+4. A problem I ran into was getting errors to display on the gig creation page. Honestly, it was a really simple fix, I forgot to throw the error in `CreateEntry()`, but I spent a slightly embarrassing amount of time looking through the code, trying to get the card to display the server error. Lo and behold, 2 words fixed it, "throw error;". I did this between commits, but the closest relevant commit is hash `0d830a3932e9735e7a65b08683c4979fe186ac9c`. 
