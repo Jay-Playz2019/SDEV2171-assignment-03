@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ChoiceChips, FormField } from '../components/FormFields';
 import { colors, screenStyles } from '../lib/theme';
 import { todayDate, validateGig } from '../lib/validation';
+import { useGigs } from '../context/GigsContext';
 
 // A form for recording one gig.
 //
@@ -28,26 +29,46 @@ export default function GigEntryScreen() {
   // The last gig that was submitted successfully, or null.
   const [savedGig, setSavedGig] = useState(null);
 
-  function handleSubmit() {
+  // Saving and error so that I don't have to juggle things around
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+
+  const { addGig } = useGigs();
+
+  async function handleSubmit() {
     const nextErrors = validateGig({ date, title, category, value, rating, notes });
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    setSavedGig({
-      date: date.trim(),
-      title: title.trim(),
-      category,
-      value: Number(value),
-      rating: Number(rating),
-      notes: notes.trim(),
-    });
+    setSaving(true);
+    setSaveError('');
+    setSavedGig(null);
+    try {
+      const saved = await addGig({
+        date: date.trim(),
+        title: title.trim(),
+        category,
+        value: Number(value),
+        rating: Number(rating),
+        notes: notes.trim(),
+      });
 
-    setDate(todayDate());
-    setTitle('');
-    setCategory('');
-    setValue('');
-    setRating('');
-    setNotes('');
+      if (!saved) {
+        throw new Error();
+      }
+
+      setSavedGig(saved);
+      setDate(todayDate());
+      setTitle('');
+      setCategory('');
+      setValue('');
+      setRating('');
+      setNotes('');
+    } catch (error) {
+      setSaveError(error.message || 'Unable to save gig. Please try again.');
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -56,7 +77,7 @@ export default function GigEntryScreen() {
       contentContainerStyle={screenStyles.content}
       keyboardShouldPersistTaps="handled"
     >
-      {savedGig !== null && (
+      {savedGig != null && (
         <View style={styles.confirmation}>
           <Text style={styles.confirmationTitle}>Gig saved</Text>
           <Text style={screenStyles.body}>
@@ -64,7 +85,6 @@ export default function GigEntryScreen() {
           </Text>
         </View>
       )}
-
       <FormField
         label="Date"
         value={date}
@@ -103,8 +123,16 @@ export default function GigEntryScreen() {
         multiline
       />
 
-      <Pressable style={screenStyles.button} onPress={handleSubmit}>
-        <Text style={screenStyles.buttonLabel}>Save gig</Text>
+      {saveError !== '' && (
+        <View style={styles.errorBox}>
+          <Text style={styles.errorText}>{saveError}</Text>
+        </View>
+      )}
+
+      <Pressable style={[screenStyles.button, saving && styles.buttonDisabled]}
+        onPress={handleSubmit} disabled={saving}
+      >
+        <Text style={screenStyles.buttonLabel}>{saving ? 'Saving...' : 'Save gig'}</Text>
       </Pressable>
     </ScrollView>
   );
